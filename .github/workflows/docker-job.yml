@@ -1,0 +1,21 @@
+
+name: Running Jobs in Docker Containers
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    container:
+      image: python:3.12
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Python Version
+        run: python --version
+
+      - name: Print Message
+        run: python -c "print('Hello from Docker Container!')"
