@@ -1,0 +1,20 @@
+
+name: Using Docker Containers in Steps
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Normal Runner Step
+        run: echo "This step runs on GitHub Runner"
+
+      - name: Run Python Inside Docker
+        uses: docker://python:3.12
+        with:
+          args: python -c "print('Hello from Docker Step Container!')"
+
+      - name: Final Runner Step
+        run: echo "Docker step completed successfully"
